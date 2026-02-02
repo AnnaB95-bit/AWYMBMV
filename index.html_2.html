@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Austin's Valentine 💛🟥💙💚</title>
+<style>
+body {
+  background: #f0f0f0;
+  font-family: 'Comic Sans MS', cursive;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+}
+
+.box {
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  border: 10px solid #ffcc00;
+}
+
+h1 {
+  color: #ff0000;
+  margin-bottom: 10px;
+}
+
+h2 {
+  color: #0055ff;
+  margin-bottom: 20px;
+}
+
+.button-container {
+  display: flex;               
+  justify-content: center;     
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+button {
+  font-size: 18px;
+  padding: 12px 25px;
+  border-radius: 12px;
+  border: 3px solid #000;
+  cursor: pointer;
+  font-weight: bold;
+  position: relative;
+}
+
+#yes {
+  background-color: #00cc00;
+  color: white;
+  z-index: 1;
+}
+
+#no {
+  background-color: #ff5500;
+  color: white;
+  z-index: 1000; /* Always on top */
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+
+.disclaimer {
+  font-size: 14px;
+  color: #ff0000;
+  text-align: center;
+  font-family: Arial, sans-serif; /* clean font */
+  font-style: normal;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h1>Austin 😎💛🟥💙💚</h1>
+  <h2>Will you be my Valentine?</h2>
+  
+  <div class="button-container">
+    <button id="yes" onclick="yesClicked()">YES 💕</button>
+    <button id="no">NO 💀</button>
+  </div>
+  
+  <p class="disclaimer">
+    ⚠️ Disclaimer: Pressing NO is not accepted and may trigger a playful surprise 😏
+  </p>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const messages = [
+  "Haha, nope! 😈",
+  "Try again!",
+  "Not today!",
+  "You thought 💀",
+  "Give it another shot!"
+];
+
+// Move NO button and vibrate phone
+function moveNo() {
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 300]);
+
+  // Ensure NO is always fixed and on top
+  noBtn.style.position = 'fixed';
+  noBtn.style.zIndex = 1000;
+
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+
+  const msg = messages[Math.floor(Math.random() * messages.length)];
+  noBtn.innerText = msg;
+}
+
+// NO button click only triggers playful alert
+noBtn.addEventListener("click", function(e){
+  e.stopPropagation();
+  e.preventDefault();
+  alert("Nice try 😏");
+});
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+// YES button click triggers hearts
+function yesClicked() {
+  document.body.innerHTML = `
+    <div style="text-align:center; font-family:Comic Sans MS;">
+      <h1 style="color:#ff0000;">You clicked YES! 💖</h1>
+      <h2>I knew you were a smart cookie 😎</h2>
+      <h3>Happy Valentine's Day Babe! 💛💚💙🟥</h3>
+    </div>
+  `;
+  confetti();
+}
+
+// Function to spawn floating hearts
+function confetti() {
+  for (let i = 0; i < 100; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    const colors = ["#ff0000", "#ff69b4", "#ffcc00", "#ff66cc"];
+    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+    heart.innerText = "♥";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+}
+
+// Constant background floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  const colors = ["#ff0000", "#ff69b4", "#ffcc00", "#ff66cc"];
+  heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 15 + 10 + "px";
+  heart.innerText = "♥";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 500);
+</script>
+
+</body>
+</html>
